@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+apps/server/data/
+*.log
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
