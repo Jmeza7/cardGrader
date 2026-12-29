@@ -1,6 +1,7 @@
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router';
 import { Catalog } from './pages/Catalog.tsx';
 import { Collection } from './pages/Collection.tsx';
+import { CopyDetail } from './pages/CopyDetail.tsx';
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
           <Route path="/" element={<Navigate to="/catalog" replace />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/collection" element={<Collection />} />
+          <Route path="/collection/:id" element={<CopyDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
