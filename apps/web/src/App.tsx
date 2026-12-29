@@ -1,5 +1,6 @@
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router';
 import { Catalog } from './pages/Catalog.tsx';
+import { Collection } from './pages/Collection.tsx';
 
 export function App() {
   return (
@@ -8,12 +9,14 @@ export function App() {
         <span className="brand">Card Grader</span>
         <nav aria-label="Main">
           <NavLink to="/catalog">Catalog</NavLink>
+          <NavLink to="/collection">My collection</NavLink>
         </nav>
       </header>
       <main>
         <Routes>
           <Route path="/" element={<Navigate to="/catalog" replace />} />
           <Route path="/catalog" element={<Catalog />} />
+          <Route path="/collection" element={<Collection />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
