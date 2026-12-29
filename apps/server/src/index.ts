@@ -1,8 +1,15 @@
 import { buildApp } from './app.ts';
 import { DB_PATH, PORT } from './config.ts';
 import { openDb } from './db.ts';
+import { generateSeedData } from './seed/generate.ts';
+import { isEmpty, loadSeedData } from './seed/load.ts';
 
 const db = openDb(DB_PATH);
+if (isEmpty(db)) {
+  loadSeedData(db, generateSeedData());
+  console.log('New database: demo data loaded');
+}
+
 const app = buildApp(db, { logger: { level: 'warn' } });
 app.addHook('onClose', () => db.close());
 

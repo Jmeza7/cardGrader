@@ -13,6 +13,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "seed": "npm run seed --workspace apps/server",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build --workspaces --if-present"
