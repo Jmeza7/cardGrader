@@ -80,9 +80,11 @@ export function Catalog() {
               <tr>
                 <th scope="col">Code</th>
                 <th scope="col">Card</th>
-                <th scope="col">Set</th>
+                <th scope="col" className="wide-only">
+                  Set
+                </th>
                 <th scope="col">Rarity</th>
-                <th scope="col" className="number">
+                <th scope="col" className="number wide-only">
                   Print run
                 </th>
                 <th scope="col">
@@ -96,11 +98,11 @@ export function Catalog() {
                   <tr>
                     <td className="code">{card.code}</td>
                     <th scope="row">{card.name}</th>
-                    <td>{card.setName}</td>
+                    <td className="wide-only">{card.setName}</td>
                     <td>
                       <RarityLabel rarity={card.rarity} />
                     </td>
-                    <td className="number">
+                    <td className="number wide-only">
                       {card.printRun === null ? 'Unlimited' : formatInteger(card.printRun)}
                     </td>
                     <td className="row-action">

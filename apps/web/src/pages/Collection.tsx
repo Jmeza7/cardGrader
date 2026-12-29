@@ -83,13 +83,17 @@ function CopiesTable({ copies }: { copies: CopyView[] }) {
       <table>
         <thead>
           <tr>
-            <th scope="col">Code</th>
+            <th scope="col" className="wide-only">
+              Code
+            </th>
             <th scope="col">Card</th>
             <th scope="col" className="number">
               Grade
             </th>
-            <th scope="col">Purchased</th>
-            <th scope="col" className="number">
+            <th scope="col" className="wide-only">
+              Purchased
+            </th>
+            <th scope="col" className="number wide-only">
               Paid
             </th>
             <th scope="col" className="number">
@@ -103,13 +107,13 @@ function CopiesTable({ copies }: { copies: CopyView[] }) {
         <tbody>
           {copies.map(({ id, card, grade, valuation, purchaseDate, purchasePriceCents }) => (
             <tr key={id}>
-              <td className="code">{card.code}</td>
+              <td className="code wide-only">{card.code}</td>
               <th scope="row">
                 <Link to={`/collection/${id}`}>{card.name}</Link>
               </th>
               <td className="number">{grade ? grade.finalGrade : <span className="muted">Not graded</span>}</td>
-              <td className="nowrap">{formatDate(purchaseDate)}</td>
-              <td className="number">{formatMoney(purchasePriceCents)}</td>
+              <td className="nowrap wide-only">{formatDate(purchaseDate)}</td>
+              <td className="number wide-only">{formatMoney(purchasePriceCents)}</td>
               {valuation.status === 'valued' ? (
                 <>
                   <td className="number">{formatMoney(valuation.valueCents)}</td>
