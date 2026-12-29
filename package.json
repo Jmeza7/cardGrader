@@ -13,6 +13,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "concurrently --kill-others --names server,web \"npm run dev --workspace apps/server\" \"npm run dev --workspace apps/web\"",
     "seed": "npm run seed --workspace apps/server",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
